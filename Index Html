@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V S Clothing | Premium Fashion</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6f1;color:#222;font-family:Arial,sans-serif}
+header{background:#171717;color:white;padding:20px;text-align:center}
+.logo{font-family:Georgia,serif;font-size:30px;letter-spacing:3px}
+.logo span{color:#c49a55}
+nav{display:flex;justify-content:center;gap:20px;padding:13px;background:#252525;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+.hero{padding:65px 20px;text-align:center;color:white;background:linear-gradient(#0008,#0009),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200') center/cover}
+.hero h1{font:42px Georgia,serif}
+.hero p{line-height:1.7}
+.hero a{display:inline-block;background:#c49a55;color:#111;padding:13px 25px;text-decoration:none;font-weight:bold}
+.search{display:block;width:90%;max-width:450px;margin:25px auto;padding:13px;border:1px solid #ccc;border-radius:25px}
+h2{text-align:center;font:30px Georgia,serif;margin-top:35px}
+.filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px}
+.filters button{padding:10px 17px;border:1px solid #c49a55;background:white;border-radius:20px;cursor:pointer}
+.filters button.active{background:#171717;color:white}
+.products{max-width:1100px;margin:20px auto;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:white;border:1px solid #eee;padding-bottom:14px}
+.card img{width:100%;height:210px;object-fit:cover}
+.card h3{font-family:Georgia,serif;margin:10px}
+.card p{margin:8px 10px;color:#777;font-size:13px}
+.price{color:#171717!important;font-size:18px!important;font-weight:bold}
+.old{text-decoration:line-through;color:#999;margin-left:7px;font-size:13px}
+.discount{color:#27834a;font-size:12px}
+.links{display:flex;gap:5px;padding:8px}
+.links a{flex:1;text-align:center;background:#171717;color:white;padding:9px 2px;text-decoration:none;font-size:10px}
+.links a:hover{background:#c49a55;color:#111}
+.about{text-align:center;padding:35px 20px;background:#eee9df;line-height:1.7}
+footer{background:#171717;color:white;text-align:center;padding:25px;font-size:13px;line-height:1.8}
+@media(max-width:800px){.products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:380px){.products{gap:8px;padding:7px}.card img{height:160px}.links{flex-direction:column}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">V S <span>CLOTHING</span></div>
+<p>PREMIUM FASHION COLLECTION</p>
+</header>
+
+<nav>
+<a href="#">HOME</a>
+<a href="#shop">SHOP</a>
+<a href="#about">ABOUT US</a>
+</nav>
+
+<section class="hero">
+<h1>Style That Speaks</h1>
+<p>Discover Premium Fashion For Everyone</p>
+<a href="#shop">SHOP NOW</a>
+</section>
+
+<input class="search" id="search" placeholder="Search clothes, shoes, bags...">
+
+<h2 id="shop">Our Collection</h2>
+
+<div class="filters">
+<button class="active" onclick="filter('all',this)">All</button>
+<button onclick="filter('men',this)">Men</button>
+<button onclick="filter('women',this)">Women</button>
+<button onclick="filter('kids',this)">Kids</button>
+<button onclick="filter('shoes',this)">Shoes</button>
+<button onclick="filter('accessories',this)">Accessories</button>
+</div>
+
+<div class="products" id="products">
+
+<div class="card" data-category="men">
+<img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?w=500" alt="Men shirt">
+<h3>Men Casual Shirt</h3>
+<p class="price">₹499 <span class="old">₹799</span></p>
+<p class="discount">38% OFF (sample)</p>
+<div class="links">
+<a href="YOUR_MEESHO_LINK_1">Meesho</a>
+<a href="YOUR_AMAZON_LINK_1">Amazon</a>
+<a href="YOUR_FLIPKART_LINK_1">Flipkart</a>
+</div>
+</div>
+
+<div class="card" data-category="women">
+<img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500" alt="Women's dress">
+<h3>Women Fashion Dress</h3>
+<p class="price">₹699 <span class="old">₹999</span></p>
+<p class="discount">30% OFF (sample)</p>
+<div class="links">
+<a href="YOUR_MEESHO_LINK_2">Meesho</a>
+<a href="YOUR_AMAZON_LINK_2">Amazon</a>
+<a href="YOUR_FLIPKART_LINK_2">Flipkart</a>
+</div>
+</div>
+
+<div class="card" data-category="kids">
+<img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500" alt="Kids outfit">
+<h3>Kids Fashion Wear</h3>
+<p class="price">₹399 <span class="old">₹599</span></p>
+<p class="discount">33% OFF (sample)</p>
+<div class="links">
+<a href="YOUR_MEESHO_LINK_3">Meesho</a>
+<a href="YOUR_AMAZON_LINK_3">Amazon</a>
+<a href="YOUR_FLIPKART_LINK_3">Flipkart</a>
+</div>
+</div>
+
+<div class="card" data-category="shoes">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Shoes">
+<h3>Premium Sneakers</h3>
+<p class="price">₹899 <span class="old">₹1299</span></p>
+<p class="discount">31% OFF (sample)</p>
+<div class="links">
+<a href="YOUR_MEESHO_LINK_4">Meesho</a>
+<a href="YOUR_AMAZON_LINK_4">Amazon</a>
+<a href="YOUR_FLIPKART_LINK_4">Flipkart</a>
+</div>
+</div>
+
+<div class="card" data-category="accessories">
+<img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500" alt="Handbag">
+<h3>Fashion Handbag</h3>
+<p class="price">₹599 <span class="old">₹899</span></p>
+<p class="discount">33% OFF (sample)</p>
+<div class="links">
+<a href="YOUR_MEESHO_LINK_5">Meesho</a>
+<a href="YOUR_AMAZON_LINK_5">Amazon</a>
+<a href="YOUR_FLIPKART_LINK_5">Flipkart</a>
+</div>
+</div>
+
+<div class="card" data-category="men">
+<img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500" alt="Men jacket">
+<h3>Men Premium Jacket</h3>
+<p class="price">₹1199 <span class="old">₹1599</span></p>
+<p class="discount">25% OFF (sample)</p>
+<div class="links">
+<a href="YOUR_MEESHO_LINK_6">Meesho</a>
+<a href="YOUR_AMAZON_LINK_6">Amazon</a>
+<a href="YOUR_FLIPKART_LINK_6">Flipkart</a>
+</div>
+</div>
+
+</div>
+
+<section class="about" id="about">
+<h2>About V S Clothing</h2>
+<p>Welcome to V S Clothing. Explore fashion collections for men, women and kids. Discover products from shopping platforms in one place.</p>
+</section>
+
+<footer>
+<div class="logo">V S <span>CLOTHING</span></div>
+<p>Premium Fashion | Smart Shopping</p>
+<p>Affiliate Disclosure: Some shopping links may earn us a commission on qualifying purchases.</p>
+<p>© 2026 V S Clothing. All Rights Reserved.</p>
+</footer>
+
+<script>
+function filter(category,btn){
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=(category==='all'||card.dataset.category===category)?'block':'none';
+});
+}
+document.getElementById('search').addEventListener('input',function(){
+let value=this.value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(value)?'block':'none';
+});
+});
+</script>
+
+</body>
+</html>
